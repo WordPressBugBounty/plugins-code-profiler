@@ -2,8 +2,8 @@
 Contributors: bruandet, nintechnet
 Tags: profiler, debug, optimize, performance, benchmark
 Requires at least: 5.0
-Tested up to: 7.0
-Stable tag: 1.9.5
+Tested up to: 7.1
+Stable tag: 1.9.6
 License: GPLv3 or later
 Requires PHP: 7.1
 License URI: https://www.gnu.org/licenses/gpl-3.0.html
@@ -92,6 +92,12 @@ Code Profiler does not collect any private data from you or your visitors. It do
 12. [Pro version]: Remote connections monitoring.
 
 == Changelog ==
+
+= 1.9.6 (23 September 2026) =
+
+* Better error handling during the profiler activation and deactivation.
+* [Pro version] : The "Do not display more than X rows in a table" option applies now to the table of the "Profiles List" page too.
+* Fixed a problem with multiline strings that some localization tools doesn't seem to handle correctly.
 
 = 1.9.5 (12 June 2026) =
 

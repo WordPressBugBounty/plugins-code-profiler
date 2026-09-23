@@ -117,7 +117,7 @@ jQuery(document).ready(function() {
 	cpjs_plugins_chart(
 		'<?php echo esc_js( $axis ) ?>', [<?php
 			for( $i = 0; $i < $count; $i++ ) {
-				echo "'". addslashes( $label[ $i ] ) ."',";
+				echo "'". esc_js( $label[ $i ] ) ."',";
 			}
 			echo "'". esc_js( $label[ $i ] ) ."'";
 		?>],

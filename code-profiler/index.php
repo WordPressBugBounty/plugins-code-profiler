@@ -5,14 +5,14 @@ Plugin URI: https://nintechnet.com/codeprofiler/
 Description: A profiler to measure the performance of your WordPress plugins and themes.
 Author: Jerome Bruandet ~ NinTechNet Ltd.
 Author URI: https://nintechnet.com/
-Version: 1.9.5
+Version: 1.9.6
 Network: true
 License: GPLv3 or later
 Text Domain: code-profiler
 Domain Path: /languages
 */
 
-define('CODE_PROFILER_VERSION', '1.9.5');
+define('CODE_PROFILER_VERSION', '1.9.6');
 /**
  +=====================================================================+
  |    ____          _        ____             __ _ _                   |
@@ -44,12 +44,12 @@ require_once __DIR__ .'/lib/class-wp-cron.php';
 function code_profiler_activate() {
 
 	if (! defined('WP_CLI') && ! current_user_can('activate_plugins') ) {
-		exit( esc_html__('Your are not allowed to activate plugins.', 'code-profiler') );
+		wp_die( esc_html__('Your are not allowed to activate plugins.', 'code-profiler') );
 	}
 
 	global $wp_version;
 	if ( version_compare( $wp_version, '5.0', '<') ) {
-		exit( sprintf(
+		wp_die( sprintf(
 			esc_html__('Code Profiler requires WordPress %s or greater but your current version is %s.',
 			'code-profiler'),
 			'5.0',
@@ -58,7 +58,7 @@ function code_profiler_activate() {
 	}
 
 	if ( version_compare( PHP_VERSION, '7.1', '<') ) {
-		exit( sprintf(
+		wp_die( sprintf(
 			esc_html__('Code Profiler requires PHP 7.1 or greater but your current version is %s.',
 			'code-profiler'),
 			esc_html( PHP_VERSION )
@@ -67,7 +67,7 @@ function code_profiler_activate() {
 
 	// If the pro version is active, we refuse to run and throw an error message
 	if ( is_plugin_active('code-profiler-pro/index.php') ) {
-		exit( esc_html__('Code Profiler Pro is active on this site, please disable it first if you '.
+		wp_die( esc_html__('Code Profiler Pro is active on this site, please disable it first if you '.
 		'want to run the free version.',	'code-profiler')
 		);
 	}
@@ -97,7 +97,7 @@ register_activation_hook( __FILE__, 'code_profiler_activate');
 function code_profiler_deactivate() {
 
 	if (! defined('WP_CLI') && ! current_user_can('activate_plugins') ) {
-		exit( esc_html__('Your are not allowed to deactivate plugins.', 'code-profiler') );
+		wp_die( esc_html__('Your are not allowed to deactivate plugins.', 'code-profiler') );
 	}
 
 	// Remove the MU plugin
@@ -210,8 +210,7 @@ function code_profiler_enqueue( $hook ) {
 		'missing_username' =>
 			esc_attr__('Please enter the name of the user.', 'code-profiler'),
 		'missing_ajax' =>
-			esc_attr__('Please enter a valid JSON-encoded payload, or change the content-type option. '.
-			'If you want to send an empty value, enter: {}', 'code-profiler'),
+			esc_attr__('Please enter a valid JSON-encoded payload, or change the content-type option. If you want to send an empty value, enter: {}', 'code-profiler'),
 		'missing_wpcron' =>
 			esc_attr__('There are no cron events available, please select another page to profile.',
 			'code-profiler'),
@@ -227,16 +226,12 @@ function code_profiler_enqueue( $hook ) {
 			esc_attr__('You can try to select a lower Accuracy and Precision level in the Settings page',
 			'code-profiler'),
 		'notfound_error' =>
-			esc_attr__('The requested page does not seem to exist. Please check the syntax of the URL '.
-			'you want to profile',
+			esc_attr__('The requested page does not seem to exist. Please check the syntax of the URL you want to profile',
 			'code-profiler'),
 		'forbidden_error' =>
-			esc_attr__('The server rejected and blocked the requested page. Make sure you are allowed '.
-			'to access that page or that there is no security plugin or application blocking it',
-			'code-profiler'),
+			esc_attr__('The server rejected and blocked the requested page. Make sure you are allowed to access that page or that there is no security plugin or application blocking it', 'code-profiler'),
 		'internal_error' =>
-			esc_attr__('This is an internal server error. Please check your server, PHP and Code '.
-			'Profiler logs as they may contain more details about the error', 'code-profiler'),
+			esc_attr__('This is an internal server error. Please check your server, PHP and Code Profiler logs as they may contain more details about the error', 'code-profiler'),
 		'unknown_error' =>
 			esc_attr__('An unknown error occurred:', 'code-profiler'),
 		'preparing_report' =>
