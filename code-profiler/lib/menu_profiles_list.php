@@ -52,7 +52,9 @@ if (! empty( $section ) ) {
 
 	// Profile(s) deletion
 	if ( isset( $_REQUEST['action'] ) && $_REQUEST['action'] == 'delete_profiles' &&
-		! empty( $_REQUEST['profiles'] ) ) {
+		! empty( $_REQUEST['profiles'] ) && is_array( $_REQUEST['profiles'] ) &&
+		! empty( $_REQUEST['_wpnonce'] ) ) {
+
 		// Verify security nonce
 		if ( wp_verify_nonce( $_REQUEST['_wpnonce'], 'bulk-'. $CPTableProfiles->_args['plural'] ) === false ) {
 			wp_nonce_ays('bulk-' . $CPTableProfiles->_args['plural'] );

@@ -62,7 +62,9 @@ if (! isset( $_REQUEST['CODE_PROFILER_ON'] ) ||
 /**
  * Make sure we have a valid cron task.
  */
-if ( empty( $_GET['wpcron'] ) ) {
+if ( empty( $_GET['wpcron'] ) || ! is_string( $_GET['wpcron'] ) ||
+	strlen( $_GET['wpcron'] ) > 255 ) {
+
 	$response['message'] = 'Error: No cron event selected.';
 	wp_send_json( $response );
 }

@@ -90,7 +90,7 @@ class CodeProfiler_CLI extends WP_CLI_Command {
 
 		// Run the profiler
 		$response = json_decode( CodeProfiler_helpers::codeprofiler_start_profiler(), true );
-		if ( $response === false ) {
+		if (! is_array( $response ) || ! isset( $response['status'] ) ) {
 			$message = __('Unknown error returned by AJAX', 'code-profiler');
 			WP_CLI::error( $message );
 			exit;
@@ -107,7 +107,7 @@ class CodeProfiler_CLI extends WP_CLI_Command {
 		// All good, run the parser
 		$_POST['microtime'] = $response['microtime'];
 		$response = json_decode( CodeProfiler_helpers::codeprofiler_prepare_report(), true );
-		if ( $response === false ) {
+		if (! is_array( $response ) || ! isset( $response['status'] ) ) {
 			$message = __('Unknown error returned by AJAX', 'code-profiler');
 			WP_CLI::error( $message );
 			exit;
@@ -205,8 +205,13 @@ class CodeProfiler_CLI extends WP_CLI_Command {
 		foreach( $slugs as $k => $v ) {
 			$total_time += $v[1];
 		}
-
+		if (! $total_time ) {
+			$total_time = 0.0000001;
+		}
 		$coeff = number_format( $slugs[0][1] / $total_time * 100 );
+		if (! $coeff ) {
+			$coeff = 0.0000001;
+		}
 
 		foreach( $slugs as $k => $v ) {
 

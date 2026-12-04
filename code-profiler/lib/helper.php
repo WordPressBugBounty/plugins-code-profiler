@@ -462,7 +462,7 @@ function code_profiler_verify_key() {
 		'message'	=> 'Security keys do not match. Reload the page and try again (%s)'
 	];
 
-	if ( empty( $_REQUEST['profiler_key'] ) ) {
+	if ( empty( $_REQUEST['profiler_key'] ) || ! is_string( $_REQUEST['profiler_key'] ) ) {
 		$response['message'] = sprintf( $response['message'], '001');
 
 	} else {

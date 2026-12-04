@@ -344,6 +344,7 @@ class CodeProfiler_Table_Profiles extends WP_List_Table {
 					}
 
 					// Fetch the summary file (CP >1.2)
+					$summary = [];
 					if ( file_exists( CODE_PROFILER_UPLOAD_DIR ."/{$match[1]}.{$match[2]}.summary.profile" ) ) {
 						$summary = json_decode(
 							file_get_contents( CODE_PROFILER_UPLOAD_DIR ."/{$match[1]}.{$match[2]}.summary.profile" ), true

@@ -145,7 +145,9 @@ class CodeProfiler_helpers {
 			esc_html__('Retrieving parameters #4', 'code-profiler')
 		);
 
-		if ( empty( $_POST['profile'] ) || strlen( $_POST['profile'] ) > 100 ) {
+		if ( empty( $_POST['profile'] ) || strlen( $_POST['profile'] ) > 100 ||
+			! is_string( $_POST['profile'] ) ) {
+
 			$profile = code_profiler_profile_name();
 		} else {
 			$profile = sanitize_file_name( $_POST['profile'] );
@@ -578,10 +580,24 @@ class CodeProfiler_helpers {
 			code_profiler_wp_send_json( $response );
 		}
 
-		// We must allow developers to run the profiler on an IP address from a LAN network etc.
-		add_filter('http_request_host_is_external', '__return_true');
-		$res = $safe_method( $url, $headers );
-		remove_filter('http_request_host_is_external', '__return_true');
+		if ( wp_get_environment_type() === 'local') {
+			/**
+			 * Allow self-signed SSL certificates locally.
+			 */
+			add_filter('https_ssl_verify', '__return_false');
+			add_filter('https_local_ssl_verify', '__return_false');
+			add_filter('http_request_host_is_external', '__return_true');
+			$res = $safe_method( $url, $headers );
+			/**
+			 * Undo.
+			 */
+			remove_filter('https_ssl_verify', '__return_false');
+			remove_filter('https_local_ssl_verify', '__return_false');
+			remove_filter('http_request_host_is_external', '__return_true');
+
+		} else {
+			$res = $safe_method( $url, $headers );
+		}
 
 		// Connection error
 		if ( is_wp_error( $res ) ) {
@@ -776,13 +792,13 @@ class CodeProfiler_helpers {
 			esc_html__('Retrieving profile name', 'code-profiler')
 		);
 
-		$profile = sanitize_file_name( $_POST['profile'] );
-		if ( empty( $profile ) ) {
+		if ( empty( $_POST['profile'] ) || ! is_string( $_POST['profile'] ) ) {
 			$msg = esc_html__('Missing profile name.', 'code-profiler');
 			$response['message'] = $msg;
 			code_profiler_log_error( $msg );
 			code_profiler_wp_send_json( $response );
 		}
+		$profile = sanitize_file_name( $_POST['profile'] );
 
 		code_profiler_log_info(
 			esc_html__('Preparing the report', 'code-profiler')
@@ -841,7 +857,7 @@ class CodeProfiler_helpers {
 			wp_send_json( $response );
 		}
 
-		if ( empty( $_POST['new_name'] ) ) {
+		if ( empty( $_POST['new_name'] ) || ! is_string( $_POST['new_name'] ) ) {
 			$response['message'] = esc_html__('Please enter a name for this profile.', 'code-profiler');
 			wp_send_json( $response );
 		}

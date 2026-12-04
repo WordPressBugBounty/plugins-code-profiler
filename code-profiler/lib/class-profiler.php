@@ -137,7 +137,14 @@ class CodeProfiler_Profiler {
 		if ( file_exists( $this->tmp_calls ) ) {
 			unlink( $this->tmp_calls );
 		}
+
 		self::$fh = fopen( $this->tmp_calls, 'wb');
+		if ( self::$fh === false ) {
+			code_profiler_log_error(
+				'Unable to create the profiler calls file.'
+			);
+			return;
+		}
 
 		CodeProfiler_Stream::start();
 		register_tick_function( array( $this, 'code_profiler_tick_handler') );
@@ -150,7 +157,9 @@ class CodeProfiler_Profiler {
 
 		CodeProfiler_Stream::stop();
 
-		fclose( self::$fh );
+		if ( is_resource( self::$fh ) ) {
+			fclose( self::$fh );
+		}
 
 		// Summary file (metadata)
 		$summary = [];

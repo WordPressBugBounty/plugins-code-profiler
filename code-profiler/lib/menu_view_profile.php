@@ -66,7 +66,7 @@ $summary_stats = code_profiler_getsummarystats( $profile_path );
 		}
 		?>
 		<a class="prev-page button" href="?page=code-profiler&cptab=profiles_list&action=view_profile&id=<?php echo esc_attr( $id ) ?>&section=<?php echo esc_attr( $section - 1 ) ?><?php
-			sprintf(
+			printf(
 				'&orderby=%s&order=%s',
 				esc_attr( $orderby ),
 				esc_attr( $order )
@@ -89,7 +89,7 @@ $summary_stats = code_profiler_getsummarystats( $profile_path );
 		}
 		?>
 		<a class="next-page button" href="?page=code-profiler&cptab=profiles_list&action=view_profile&id=<?php echo esc_attr( $id ) ?>&section=<?php echo esc_attr( $section + 1 ) ?><?php
-			sprintf(
+			printf(
 				'&orderby=%s&order=%s',
 				esc_attr( $orderby ),
 				esc_attr( $order )
